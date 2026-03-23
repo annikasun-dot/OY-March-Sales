@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OliveYoung 3월 월간 리포트 | 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js">
+</script>
+<style>
+:root {
+  --bg:    #07111f;
+  --surf:  #0c1a2e;
+  --card:  #0f2040;
+  --card2: #0a1830;
+  --bdr:   rgba(255,255,255,.08);
+  --bdr2:  rgba(255,255,255,.14);
+  --txt:   #dde6f5;
+  --mu:    #7a90aa;
+  --grn:   #22d3a5;
+  --blu:   #4fa8ff;
+  --amb:   #f5a623;
+  --pnk:   #f472b6;
+  --pur:   #a78bfa;
+  --red:   #f87171;
+  --oli:   #8ebc3f;
+  --yel:   #fde047;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Sans KR',sans-serif;font-size:14px;line-height:1.55;}
+
+/* HEADER */
+.hdr{background:linear-gradient(120deg,#071525,#0d2040 55%,#071525);border-bottom:1px solid var(--bdr2);padding:0 36px;height:72px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;}
+.logo{background:linear-gradient(135deg,var(--oli),#5e8a20);color:#fff;font-family:'Inter',sans-serif;font-weight:900;font-size:11px;letter-spacing:2.5px;padding:6px 14px;border-radius:5px;text-transform:uppercase;}
+.hdr-t{font-size:18px;font-weight:700;color:#fff;letter-spacing:-.4px;}
+.hdr-s{font-size:12px;color:var(--mu);font-family:'Inter',sans-serif;}
+.pill{background:rgba(34,211,165,.12);border:1px solid rgba(34,211,165,.3);color:var(--grn);font-size:10px;font-family:'Inter',sans-serif;font-weight:700;letter-spacing:1px;padding:4px 12px;border-radius:20px;text-transform:uppercase;}
+
+/* NAV */
+.nav{background:var(--surf);border-bottom:1px solid var(--bdr);display:flex;padding:0 36px;gap:2px;}
+.tab{background:none;border:none;border-bottom:3px solid transparent;color:var(--mu);font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;cursor:pointer;padding:14px 20px;transition:all .2s;white-space:nowrap;}
+.tab:hover{color:var(--txt);}
+.tab.on{color:var(--oli);border-bottom-color:var(--oli);font-weight:700;}
+
+/* PAGES */
+.pg{display:none;} .pg.on{display:block;}
+.wrap{padding:32px 36px;max-width:1440px;margin:0 auto;}
+
+/* SECTION LABEL */
+.sl{font-size:10px;font-family:'Inter',sans-serif;font-weight:700;letter-spacing:2px;color:var(--mu);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:12px;}
+.sl::after{content:'';flex:1;height:1px;background:var(--bdr);}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:24px;}
+.g31{display:grid;grid-template-columns:2.2fr 1fr;gap:18px;margin-bottom:24px;}
+.gf{margin-bottom:24px;}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:22px 24px;}
+.ct{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;}
+.cs{font-size:11px;color:var(--mu);margin-bottom:18px;font-family:'Inter',sans-serif;}
+
+/* KPI */
+.krow{display:flex;gap:14px;margin-bottom:26px;overflow-x:auto;padding-bottom:4px;}
+.kpi{background:var(--card);border:1px solid var(--bdr);border-top:3px solid var(--kc,var(--grn));border-radius:10px;padding:18px 20px;min-width:160px;flex-shrink:0;}
+.kl{font-size:10px;color:var(--mu);font-weight:600;letter-spacing:.6px;margin-bottom:10px;text-transform:uppercase;}
+.kv{font-family:'Inter',sans-serif;font-size:26px;font-weight:900;color:#fff;line-height:1;margin-bottom:7px;}
+.kv .u{font-size:14px;font-weight:600;color:var(--mu);}
+.kn{font-size:12px;color:var(--mu);}
+.up{color:var(--grn);font-weight:700;}
+.dn{color:var(--red);font-weight:700;}
+.wa{color:var(--amb);font-weight:700;}
+
+/* ATTAINMENT HERO */
+.ah{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px;margin-bottom:24px;}
+.ab{background:var(--card);border:1px solid var(--bdr);border-top:3px solid var(--yel);border-radius:12px;padding:18px 20px;}
+.abp{font-family:'Inter',sans-serif;font-size:32px;font-weight:900;color:var(--yel);line-height:1;margin-bottom:10px;}
+.abp span{font-size:18px;color:rgba(253,224,71,.55);}
+.abt{background:rgba(255,255,255,.06);border-radius:6px;height:10px;position:relative;overflow:hidden;margin-bottom:8px;}
+.abf{height:10px;border-radius:6px;}
+.abm{font-size:12px;color:var(--mu);line-height:1.75;}
+.abm b{color:#fff;font-family:'Inter',sans-serif;}
+
+.as{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:18px 16px;}
+.asl{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--mu);text-transform:uppercase;margin-bottom:8px;}
+.asp{font-family:'Inter',sans-serif;font-size:26px;font-weight:900;line-height:1;margin-bottom:8px;}
+.asb{background:rgba(255,255,255,.06);border-radius:4px;height:7px;overflow:hidden;margin-bottom:8px;}
+.asf{height:7px;border-radius:4px;}
+.asm{font-size:12px;color:var(--mu);}
+.asm b{color:var(--txt);font-family:'Inter',sans-serif;}
+
+/* TARGET SALES CARD */
+.tsc{background:var(--card);border:1px solid var(--bdr);border-top:3px solid var(--pur);border-radius:12px;padding:18px 16px;}
+.tsl{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--mu);text-transform:uppercase;margin-bottom:10px;}
+.tst{font-family:'Inter',sans-serif;font-size:24px;font-weight:900;color:#fff;margin-bottom:10px;line-height:1;}
+.tsr{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bdr);}
+.tsr:last-child{border-bottom:none;}
+.tsc-ch{font-size:12px;color:var(--mu);display:flex;align-items:center;gap:7px;}
+.tsc-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.tsc-n{font-family:'Inter',sans-serif;font-size:14px;font-weight:700;}
+.tsc-s{font-size:10px;color:var(--mu);font-family:'Inter',sans-serif;margin-top:2px;}
+
+/* PROGRESS BARS */
+.pi{margin-bottom:20px;}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+.pn{font-size:13px;font-weight:600;}
+.ps{font-family:'Inter',sans-serif;font-size:13px;font-weight:700;}
+.pm{font-size:11px;color:var(--mu);font-weight:400;margin-left:6px;}
+.pt{background:rgba(255,255,255,.06);border-radius:6px;height:12px;position:relative;overflow:hidden;}
+.pf{height:12px;border-radius:6px;}
+.pk{position:absolute;top:0;width:2px;height:12px;background:rgba(255,255,255,.45);}
+
+/* COLLAPSIBLE */
+details{margin-bottom:26px;}
+details summary{list-style:none;cursor:pointer;user-select:none;display:flex;align-items:center;gap:10px;padding:16px 22px;background:var(--card2);border:1px solid var(--bdr);border-radius:10px;font-size:13px;font-weight:700;color:var(--txt);}
+details summary::-webkit-details-marker{display:none;}
+.arr{font-size:11px;color:var(--mu);font-family:'Inter',sans-serif;transition:transform .2s;display:inline-block;}
+details[open] summary .arr{transform:rotate(90deg);}
+.hint{margin-left:auto;font-size:11px;font-weight:400;color:var(--mu);}
+.db{background:var(--card);border:1px solid var(--bdr);border-top:none;border-radius:0 0 10px 10px;padding:26px;}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.tbl th{color:var(--mu);font-size:11px;font-weight:600;text-align:right;padding:9px 13px;border-bottom:1px solid var(--bdr);letter-spacing:.3px;text-transform:uppercase;}
+.tbl th:first-child{text-align:left;}
+.tbl td{padding:11px 13px;text-align:right;border-bottom:1px solid rgba(255,255,255,.04);font-family:'Inter',sans-serif;font-size:13px;}
+.tbl td:first-child{text-align:left;font-family:'Noto Sans KR',sans-serif;font-weight:500;color:var(--txt);}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:rgba(255,255,255,.02);}
+.tr{background:rgba(253,224,71,.07);}
+.tr td{color:var(--yel);font-weight:700;border-top:1px solid rgba(253,224,71,.2);border-bottom:none !important;}
+
+/* WEEK CARDS */
+.wg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px;}
+.wc{background:var(--card2);border:1px solid var(--bdr);border-radius:10px;padding:17px 19px;}
+.wn{font-size:10px;font-family:'Inter',sans-serif;font-weight:700;letter-spacing:1.5px;color:var(--mu);text-transform:uppercase;margin-bottom:10px;}
+.wt{font-size:22px;font-family:'Inter',sans-serif;font-weight:900;color:#fff;margin-bottom:8px;}
+.wd{font-size:12px;color:var(--mu);line-height:2.1;}
+
+/* INSIGHTS */
+.ins{background:var(--card2);border:1px solid var(--bdr);border-left:3px solid var(--ic,var(--blu));border-radius:8px;padding:15px 17px;margin-bottom:12px;}
+.it{font-size:13px;font-weight:700;color:#fff;margin-bottom:5px;}
+.ib{font-size:12px;color:var(--mu);line-height:1.75;}
+
+/* BARS */
+.br{margin-bottom:15px;}
+.blr{display:flex;justify-content:space-between;margin-bottom:5px;}
+.bn{font-size:13px;font-weight:500;}
+.bv{font-size:13px;font-family:'Inter',sans-serif;font-weight:600;color:var(--txt);}
+.bt{background:rgba(255,255,255,.06);border-radius:3px;height:7px;}
+.bf{height:7px;border-radius:3px;}
+
+/* FOOTER */
+.footer{text-align:center;padding:30px;color:var(--mu);font-size:11px;border-top:1px solid var(--bdr);font-family:'Inter',sans-serif;}
+
+/* TOOLTIP */
+#tt{position:fixed;background:rgba(5,12,26,.97);border:1px solid var(--bdr2);border-radius:10px;padding:14px 18px;font-size:13px;pointer-events:none;z-index:999;min-width:215px;backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.6);}
+#tt .th{font-weight:700;color:#fff;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--bdr);}
+
+@media(max-width:960px){
+  .wrap{padding:16px;}
+  .g2,.g3,.g31,.ah{grid-template-columns:1fr;}
+  .wg{grid-template-columns:1fr 1fr;}
+  .hdr,.nav{padding:0 16px;}
+}
+</style>
+</head>
+<body>
+<div id="tt" style="display:none"></div>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div style="display:flex;align-items:center;gap:16px">
+    <div class="logo">OliveYoung</div>
+    <div>
+      <div class="hdr-t">2026년 3월 세일즈 리포트</div>
+      <div class="hdr-s">Monthly Sales Performance · Executive Summary</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:20px">
+    <div style="font-size:12px;color:var(--mu);font-family:'Inter',sans-serif">기준: 3/1 – 3/22 · 생성: 2026.03.23</div>
+    <div class="pill">MTD 진행중</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="tab on" onclick="showTab('t1',this)">📊 종합 개요</button>
+  <button class="tab" onclick="showTab('t2',this)">🏪 채널별 분석</button>
+  <button class="tab" onclick="showTab('t3',this)">🏷️ 카테고리 분석</button>
+  <button class="tab" onclick="showTab('t4',this)">📅 주차별 현황</button>
+</div>
+
+<!-- ══════════════════════════════════ TAB 1 ══ -->
+<div class="pg on" id="t1"><div class="wrap">
+
+  <!-- ① 목표 달성 현황 — AT THE TOP -->
+  <div class="sl">🎯 목표 달성 현황 · 3월 MTD vs 월간 목표 &nbsp;(22/31일 경과 · 기대치 71.0%)</div>
+
+  <div class="ah" style="grid-template-columns:1fr">
+
+    <!-- Merged Target Sales + Attainment card -->
+    <div class="ab" style="border-top:3px solid var(--yel)">
+      <div style="display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr 1px 1fr;gap:0;align-items:stretch">
+
+        <!-- Total target -->
+        <div style="padding:0 20px 0 0">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--mu);text-transform:uppercase;margin-bottom:10px">🎯 월간 목표</div>
+          <div style="font-family:'Inter',sans-serif;font-size:28px;font-weight:900;color:#fff;line-height:1;margin-bottom:8px">82.00억</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;font-size:12px">
+              <span style="color:var(--mu);display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:var(--amb);display:inline-block"></span>오프라인</span>
+              <span style="font-family:'Inter',sans-serif;font-weight:700;color:var(--amb)">53.73억</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px">
+              <span style="color:var(--mu);display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:var(--blu);display:inline-block"></span>온라인</span>
+              <span style="font-family:'Inter',sans-serif;font-weight:700;color:var(--blu)">28.27억</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="width:1px;background:var(--bdr);margin:0 4px"></div>
+
+        <!-- Total attainment -->
+        <div style="padding:0 20px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--mu);text-transform:uppercase;margin-bottom:10px">전체 달성률</div>
+          <div style="font-family:'Inter',sans-serif;font-size:28px;font-weight:900;color:var(--yel);line-height:1;margin-bottom:10px">73.2<span style="font-size:15px;color:rgba(253,224,71,.4)">%</span></div>
+          <div style="background:rgba(255,255,255,.06);border-radius:5px;height:8px;position:relative;overflow:hidden;margin-bottom:6px">
+            <div style="width:73.2%;height:8px;background:linear-gradient(90deg,#f5a623,#fde047);border-radius:5px"></div>
+            <div style="position:absolute;top:0;left:71%;width:2px;height:8px;background:rgba(255,255,255,.5)"></div>
+          </div>
+          <div style="font-size:11px;color:var(--mu)">실적 <b style="color:var(--grn)">60.06억</b> · 잔여 <b style="color:var(--red)">21.94억</b></div>
+        </div>
+
+        <div style="width:1px;background:var(--bdr);margin:0 4px"></div>
+
+        <!-- Offline attainment -->
+        <div style="padding:0 20px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--mu);text-transform:uppercase;margin-bottom:10px">오프라인 달성률</div>
+          <div style="font-family:'Inter',sans-serif;font-size:28px;font-weight:900;color:var(--amb);line-height:1;margin-bottom:10px">77.1<span style="font-size:15px;color:rgba(245,166,35,.4)">%</span></div>
+          <div style="background:rgba(255,255,255,.06);border-radius:5px;height:8px;overflow:hidden;margin-bottom:6px">
+            <div style="width:77.1%;height:8px;background:var(--amb);border-radius:5px"></div>
+          </div>
+          <div style="font-size:11px;color:var(--mu)">실적 <b style="color:var(--grn)">41.42억</b> / 목표 <b style="color:#fff">53.73억</b></div>
+        </div>
+
+        <div style="width:1px;background:var(--bdr);margin:0 4px"></div>
+
+        <!-- Online attainment -->
+        <div style="padding:0 0 0 20px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--mu);text-transform:uppercase;margin-bottom:10px">온라인 달성률</div>
+          <div style="font-family:'Inter',sans-serif;font-size:28px;font-weight:900;color:var(--blu);line-height:1;margin-bottom:10px">65.9<span style="font-size:15px;color:rgba(79,168,255,.4)">%</span></div>
+          <div style="background:rgba(255,255,255,.06);border-radius:5px;height:8px;overflow:hidden;margin-bottom:6px">
+            <div style="width:65.9%;height:8px;background:var(--blu);border-radius:5px"></div>
+          </div>
+          <div style="font-size:11px;color:var(--mu)">실적 <b style="color:var(--grn)">18.64억</b> / 목표 <b style="color:#fff">28.27억</b></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /ah -->
+
+  <!-- Category details — collapsible -->
+  <details>
+    <summary>
+      <span class="arr">▶</span>
+      카테고리별 목표 달성 현황 상세
+      <span class="hint">클릭하여 펼치기</span>
+    </summary>
+    <div class="db">
+      <div class="g2" style="margin-bottom:0">
+
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:1px;margin-bottom:18px">카테고리 합산 달성률</div>
+          <div class="pi">
+            <div class="ph"><span class="pn" style="color:#a78bfa">아이 <span style="font-size:10px;background:rgba(34,211,165,.15);color:#22d3a5;padding:2px 7px;border-radius:10px;margin-left:4px">✓ 초과</span></span><span class="ps" style="color:#22d3a5"><span class="pm"><b style="color:#e2e8f0;font-weight:700;background:rgba(255,255,255,.1);padding:1px 5px;border-radius:4px">5.31억</b> / <b style="color:#fde047;font-weight:700;background:rgba(253,224,71,.1);padding:1px 5px;border-radius:4px">6.04억</b></span> 113.7%</span></div>
+            <div class="pt"><div class="pf" style="width:100%;background:linear-gradient(90deg,#a78bfa,#22d3a5)"></div><div class="pk" style="left:87.9%"></div></div>
+          </div>
+          <div class="pi">
+            <div class="ph"><span class="pn" style="color:#34d399">클렌징</span><span class="ps" style="color:var(--yel)"><span class="pm"><b style="color:#e2e8f0;font-weight:700;background:rgba(255,255,255,.1);padding:1px 5px;border-radius:4px">20.00억</b> / <b style="color:#fde047;font-weight:700;background:rgba(253,224,71,.1);padding:1px 5px;border-radius:4px">17.79억</b></span> 88.9%</span></div>
+            <div class="pt"><div class="pf" style="width:88.9%;background:#34d399"></div><div class="pk" style="left:87.9%"></div></div>
+          </div>
+          <div class="pi">
+            <div class="ph"><span class="pn" style="color:#f472b6">립</span><span class="ps" style="color:var(--amb)"><span class="pm"><b style="color:#e2e8f0;font-weight:700;background:rgba(255,255,255,.1);padding:1px 5px;border-radius:4px">13.92억</b> / <b style="color:#fde047;font-weight:700;background:rgba(253,224,71,.1);padding:1px 5px;border-radius:4px">10.39억</b></span> 74.6%</span></div>
+            <div class="pt"><div class="pf" style="width:74.6%;background:#f472b6"></div><div class="pk" style="left:87.9%"></div></div>
+          </div>
+          <div class="pi">
+            <div class="ph"><span class="pn" style="color:#fb923c">소품</span><span class="ps" style="color:var(--amb)"><span class="pm"><b style="color:#e2e8f0;font-weight:700;background:rgba(255,255,255,.1);padding:1px 5px;border-radius:4px">3.66억</b> / <b style="color:#fde047;font-weight:700;background:rgba(253,224,71,.1);padding:1px 5px;border-radius:4px">2.68억</b></span> 73.3%</span></div>
+            <div class="pt"><div class="pf" style="width:73.3%;background:#fb923c"></div><div class="pk" style="left:87.9%"></div></div>
+          </div>
+          <div class="pi" style="margin-bottom:0">
+            <div class="ph"><span class="pn" style="color:#60a5fa">베이스/페이스</span><span class="ps" style="color:var(--red)"><span class="pm"><b style="color:#e2e8f0;font-weight:700;background:rgba(255,255,255,.1);padding:1px 5px;border-radius:4px">39.11억</b> / <b style="color:#fde047;font-weight:700;background:rgba(253,224,71,.1);padding:1px 5px;border-radius:4px">23.16억</b></span> 59.2%</span></div>
+            <div class="pt"><div class="pf" style="width:59.2%;background:#f87171"></div><div class="pk" style="left:87.9%"></div></div>
+          </div>
+          <div style="font-size:11px;color:var(--mu);margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="width:12px;height:3px;background:rgba(255,255,255,.45);border-radius:1px;display:inline-block"></span>세로선 = 기대치 71.0% &nbsp;·&nbsp; <span style="color:#e2e8f0;background:rgba(255,255,255,.1);padding:1px 6px;border-radius:4px;font-weight:700">흰색</span> = 목표 &nbsp;·&nbsp; <span style="color:#fde047;background:rgba(253,224,71,.1);padding:1px 6px;border-radius:4px;font-weight:700">노란색</span> = 실적</div>
+        </div>
+
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:1px;margin-bottom:18px">채널별 달성률</div>
+          <table class="tbl" style="margin-bottom:16px">
+            <thead><tr><th>카테고리</th><th>오프라인</th><th>온라인</th><th>합산</th></tr></thead>
+            <tbody>
+              <tr><td style="color:#a78bfa">아이</td><td><span class="up">126.1%</span></td><td style="color:var(--mu)">88.6%</td><td><span class="up">113.7%</span></td></tr>
+              <tr><td style="color:#34d399">클렌징</td><td style="color:var(--mu)">75.0%</td><td><span class="up">126.7%</span></td><td style="color:var(--yel)">88.9%</td></tr>
+              <tr><td style="color:#f472b6">립</td><td style="color:var(--mu)">79.6%</td><td class="dn">60.6%</td><td class="wa">74.6%</td></tr>
+              <tr><td style="color:#fb923c">소품</td><td style="color:var(--mu)">89.4%</td><td class="dn">49.2%</td><td class="wa">73.3%</td></tr>
+              <tr><td style="color:#60a5fa">베이스/페이스</td><td style="color:var(--mu)">68.6%</td><td class="dn">45.7%</td><td class="dn">59.2%</td></tr>
+              <tr class="tr"><td>전체</td><td>77.1%</td><td>65.9%</td><td>73.2%</td></tr>
+            </tbody>
+          </table>
+          <div style="background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.25);border-radius:8px;padding:14px 16px">
+            <div style="font-size:12px;font-weight:700;color:#f87171;margin-bottom:8px">⚠ 집중 관리 필요</div>
+            <div style="font-size:12px;color:var(--mu);line-height:2.1">
+              <b style="color:#fff">베이스/페이스 온라인</b> &nbsp;45.7% &nbsp;·&nbsp; 갭 <b style="color:#f87171">-8.71억</b><br>
+              <b style="color:#fff">베이스/페이스 오프라인</b> &nbsp;68.6% &nbsp;·&nbsp; 갭 <b style="color:#f87171">-7.25억</b><br>
+              <b style="color:#fff">소품 온라인</b> &nbsp;49.2% &nbsp;·&nbsp; 갭 <b style="color:#f87171">-0.74억</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ② KPI -->
+  <div class="sl">핵심 매출 KPI · 3월 MTD (3/1–3/22)</div>
+  <div class="krow">
+    <div class="kpi" style="--kc:#22d3a5"><div class="kl">총 매출 (MTD)</div><div class="kv">60.06<span class="u">억</span></div><div class="kn">3/1 – 3/22 누적</div></div>
+    <div class="kpi" style="--kc:#f5a623"><div class="kl">오프라인 매출</div><div class="kv">41.42<span class="u">억</span></div><div class="kn"><span class="wa">69.0%</span> 채널 비중</div></div>
+    <div class="kpi" style="--kc:#4fa8ff"><div class="kl">온라인 매출</div><div class="kv">18.64<span class="u">억</span></div><div class="kn"><span class="wa">31.0%</span> 채널 비중</div></div>
+    <div class="kpi" style="--kc:#f472b6"><div class="kl">일평균 매출</div><div class="kv">2.73<span class="u">억</span></div><div class="kn">22일 기준 평균</div></div>
+    <div class="kpi" style="--kc:#a78bfa"><div class="kl">최고 단일일</div><div class="kv">8.19<span class="u">억</span></div><div class="kn">3월 1일 (WK1)</div></div>
+    <div class="kpi" style="--kc:#8ebc3f"><div class="kl">Top 카테고리</div><div class="kv" style="font-size:18px">베이스/<br>페이스</div><div class="kn"><span class="up">23.16억</span> · 38.6%</div></div>
+  </div>
+
+  <!-- ③ DAILY + MIX -->
+  <div class="g31">
+    <div class="card" style="padding:20px 22px 0 22px">
+      <div class="ct">일별 매출 추이</div>
+      <div class="cs">카테고리별 합산 · 3월 1–22일 · 단위: 억원</div>
+      <div style="margin:8px -22px 0 -22px"><svg id="dailySVG" viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:260px;display:block"><line x1="50" y1="232.0" x2="952" y2="232.0" stroke="rgba(255,255,255,.07)" stroke-width="1"/><line x1="50" y1="203.5" x2="952" y2="203.5" stroke="rgba(255,255,255,.07)" stroke-width="1"/><line x1="50" y1="175.0" x2="952" y2="175.0" stroke="rgba(255,255,255,.07)" stroke-width="1"/><line x1="50" y1="146.5" x2="952" y2="146.5" stroke="rgba(255,255,255,.07)" stroke-width="1"/><line x1="50" y1="118.0" x2="952" y2="118.0" stroke="rgba(255,255,255,.07)" stroke-width="1"/><line x1="50" y1="89.5" x2="952" y2="89.5" stroke="rgba(255,255,255,.07)" stroke-width="1"/><line x1="50" y1="61.0" x2="952" y2="61.0" stroke="rgba(255,255,255,.07)" stroke-width="1"/><line x1="50" y1="32.5" x2="952" y2="32.5" stroke="rgba(255,255,255,.07)" stroke-width="1"/><text x="45" y="236.0" text-anchor="end" fill="#6b82a0" font-size="10" font-family="Inter,sans-serif">0</text><text x="45" y="207.5" text-anchor="end" fill="#6b82a0" font-size="10" font-family="Inter,sans-serif">1억</text><text x="45" y="179.0" text-anchor="end" fill="#6b82a0" font-size="10" font-family="Inter,sans-serif">2억</text><text x="45" y="150.5" text-anchor="end" fill="#6b82a0" font-size="10" font-family="Inter,sans-serif">3억</text><text x="45" y="122.0" text-anchor="end" fill="#6b82a0" font-size="10" font-family="Inter,sans-serif">4억</text><text x="45" y="93.5" text-anchor="end" fill="#6b82a0" font-size="10" font-family="Inter,sans-serif">5억</text><text x="45" y="65.0" text-anchor="end" fill="#6b82a0" font-size="10" font-family="Inter,sans-serif">6억</text><text x="45" y="36.5" text-anchor="end" fill="#6b82a0" font-size="10" font-family="Inter,sans-serif">7억</text><rect x="54.5" y="226.0" width="32.0" height="6.0" fill="#a78bfa" rx="0"/><rect x="54.5" y="209.9" width="32.0" height="16.1" fill="#f472b6" rx="0"/><rect x="54.5" y="180.9" width="32.0" height="29.0" fill="#f59e0b" rx="0"/><rect x="54.5" y="110.2" width="32.0" height="70.7" fill="#60a5fa" rx="0"/><rect x="54.5" y="48.6" width="32.0" height="61.7" fill="#34d399" rx="3"/><rect x="95.5" y="227.4" width="32.0" height="4.6" fill="#a78bfa" rx="0"/><rect x="95.5" y="214.4" width="32.0" height="13.0" fill="#f472b6" rx="0"/><rect x="95.5" y="193.0" width="32.0" height="21.4" fill="#f59e0b" rx="0"/><rect x="95.5" y="136.0" width="32.0" height="57.0" fill="#60a5fa" rx="0"/><rect x="95.5" y="91.3" width="32.0" height="44.7" fill="#34d399" rx="3"/><rect x="136.5" y="228.1" width="32.0" height="3.9" fill="#a78bfa" rx="0"/><rect x="136.5" y="218.3" width="32.0" height="9.8" fill="#f472b6" rx="0"/><rect x="136.5" y="201.5" width="32.0" height="16.8" fill="#f59e0b" rx="0"/><rect x="136.5" y="159.1" width="32.0" height="42.4" fill="#60a5fa" rx="0"/><rect x="136.5" y="121.9" width="32.0" height="37.2" fill="#34d399" rx="3"/><rect x="177.5" y="228.0" width="32.0" height="4.0" fill="#a78bfa" rx="0"/><rect x="177.5" y="217.3" width="32.0" height="10.7" fill="#f472b6" rx="0"/><rect x="177.5" y="201.3" width="32.0" height="16.0" fill="#f59e0b" rx="0"/><rect x="177.5" y="159.1" width="32.0" height="42.2" fill="#60a5fa" rx="0"/><rect x="177.5" y="123.7" width="32.0" height="35.5" fill="#34d399" rx="3"/><rect x="218.5" y="227.3" width="32.0" height="4.7" fill="#a78bfa" rx="0"/><rect x="218.5" y="217.3" width="32.0" height="10.0" fill="#f472b6" rx="0"/><rect x="218.5" y="202.1" width="32.0" height="15.1" fill="#f59e0b" rx="0"/><rect x="218.5" y="162.4" width="32.0" height="39.7" fill="#60a5fa" rx="0"/><rect x="218.5" y="132.6" width="32.0" height="29.9" fill="#34d399" rx="3"/><rect x="259.5" y="227.0" width="32.0" height="5.0" fill="#a78bfa" rx="0"/><rect x="259.5" y="215.8" width="32.0" height="11.2" fill="#f472b6" rx="0"/><rect x="259.5" y="197.6" width="32.0" height="18.2" fill="#f59e0b" rx="0"/><rect x="259.5" y="152.1" width="32.0" height="45.5" fill="#60a5fa" rx="0"/><rect x="259.5" y="115.1" width="32.0" height="36.9" fill="#34d399" rx="3"/><rect x="300.5" y="223.9" width="32.0" height="8.1" fill="#a78bfa" rx="0"/><rect x="300.5" y="203.1" width="32.0" height="20.8" fill="#f472b6" rx="0"/><rect x="300.5" y="170.8" width="32.0" height="32.3" fill="#f59e0b" rx="0"/><rect x="300.5" y="93.2" width="32.0" height="77.6" fill="#60a5fa" rx="0"/><rect x="300.5" y="35.8" width="32.0" height="57.4" fill="#34d399" rx="3"/><rect x="341.5" y="228.6" width="32.0" height="3.4" fill="#a78bfa" rx="0"/><rect x="341.5" y="220.9" width="32.0" height="7.7" fill="#f472b6" rx="0"/><rect x="341.5" y="208.5" width="32.0" height="12.3" fill="#f59e0b" rx="0"/><rect x="341.5" y="178.0" width="32.0" height="30.5" fill="#60a5fa" rx="0"/><rect x="341.5" y="153.5" width="32.0" height="24.6" fill="#34d399" rx="3"/><rect x="382.5" y="229.7" width="32.0" height="2.3" fill="#a78bfa" rx="0"/><rect x="382.5" y="224.1" width="32.0" height="5.6" fill="#f472b6" rx="0"/><rect x="382.5" y="215.1" width="32.0" height="9.0" fill="#f59e0b" rx="0"/><rect x="382.5" y="195.0" width="32.0" height="20.1" fill="#60a5fa" rx="0"/><rect x="382.5" y="174.1" width="32.0" height="20.9" fill="#34d399" rx="3"/><rect x="423.5" y="229.3" width="32.0" height="2.7" fill="#a78bfa" rx="0"/><rect x="423.5" y="223.8" width="32.0" height="5.5" fill="#f472b6" rx="0"/><rect x="423.5" y="215.0" width="32.0" height="8.9" fill="#f59e0b" rx="0"/><rect x="423.5" y="194.6" width="32.0" height="20.3" fill="#60a5fa" rx="0"/><rect x="423.5" y="178.2" width="32.0" height="16.5" fill="#34d399" rx="3"/><rect x="464.5" y="229.3" width="32.0" height="2.7" fill="#a78bfa" rx="0"/><rect x="464.5" y="223.5" width="32.0" height="5.7" fill="#f472b6" rx="0"/><rect x="464.5" y="214.2" width="32.0" height="9.4" fill="#f59e0b" rx="0"/><rect x="464.5" y="193.9" width="32.0" height="20.3" fill="#60a5fa" rx="0"/><rect x="464.5" y="179.1" width="32.0" height="14.8" fill="#34d399" rx="3"/><rect x="505.5" y="229.2" width="32.0" height="2.8" fill="#a78bfa" rx="0"/><rect x="505.5" y="223.3" width="32.0" height="5.9" fill="#f472b6" rx="0"/><rect x="505.5" y="213.9" width="32.0" height="9.4" fill="#f59e0b" rx="0"/><rect x="505.5" y="194.8" width="32.0" height="19.1" fill="#60a5fa" rx="0"/><rect x="505.5" y="179.7" width="32.0" height="15.1" fill="#34d399" rx="3"/><rect x="546.5" y="229.0" width="32.0" height="3.0" fill="#a78bfa" rx="0"/><rect x="546.5" y="223.1" width="32.0" height="5.9" fill="#f472b6" rx="0"/><rect x="546.5" y="212.8" width="32.0" height="10.4" fill="#f59e0b" rx="0"/><rect x="546.5" y="192.8" width="32.0" height="19.9" fill="#60a5fa" rx="0"/><rect x="546.5" y="179.8" width="32.0" height="13.0" fill="#34d399" rx="3"/><rect x="587.5" y="228.9" width="32.0" height="3.1" fill="#a78bfa" rx="0"/><rect x="587.5" y="222.3" width="32.0" height="6.6" fill="#f472b6" rx="0"/><rect x="587.5" y="210.2" width="32.0" height="12.1" fill="#f59e0b" rx="0"/><rect x="587.5" y="188.1" width="32.0" height="22.1" fill="#60a5fa" rx="0"/><rect x="587.5" y="174.8" width="32.0" height="13.3" fill="#34d399" rx="3"/><rect x="628.5" y="229.4" width="32.0" height="2.6" fill="#a78bfa" rx="0"/><rect x="628.5" y="223.9" width="32.0" height="5.4" fill="#f472b6" rx="0"/><rect x="628.5" y="213.1" width="32.0" height="10.8" fill="#f59e0b" rx="0"/><rect x="628.5" y="193.3" width="32.0" height="19.8" fill="#60a5fa" rx="0"/><rect x="628.5" y="182.0" width="32.0" height="11.3" fill="#34d399" rx="3"/><rect x="669.5" y="229.7" width="32.0" height="2.3" fill="#a78bfa" rx="0"/><rect x="669.5" y="225.1" width="32.0" height="4.6" fill="#f472b6" rx="0"/><rect x="669.5" y="216.9" width="32.0" height="8.2" fill="#f59e0b" rx="0"/><rect x="669.5" y="200.8" width="32.0" height="16.1" fill="#60a5fa" rx="0"/><rect x="669.5" y="191.2" width="32.0" height="9.5" fill="#34d399" rx="3"/><rect x="710.5" y="229.9" width="32.0" height="2.1" fill="#a78bfa" rx="0"/><rect x="710.5" y="226.0" width="32.0" height="3.9" fill="#f472b6" rx="0"/><rect x="710.5" y="218.3" width="32.0" height="7.7" fill="#f59e0b" rx="0"/><rect x="710.5" y="204.4" width="32.0" height="13.9" fill="#60a5fa" rx="0"/><rect x="710.5" y="195.0" width="32.0" height="9.4" fill="#34d399" rx="3"/><rect x="751.5" y="230.0" width="32.0" height="2.0" fill="#a78bfa" rx="0"/><rect x="751.5" y="226.5" width="32.0" height="3.6" fill="#f472b6" rx="0"/><rect x="751.5" y="219.0" width="32.0" height="7.4" fill="#f59e0b" rx="0"/><rect x="751.5" y="206.0" width="32.0" height="13.0" fill="#60a5fa" rx="0"/><rect x="751.5" y="197.0" width="32.0" height="9.1" fill="#34d399" rx="3"/><rect x="792.5" y="229.6" width="32.0" height="2.4" fill="#a78bfa" rx="0"/><rect x="792.5" y="225.2" width="32.0" height="4.4" fill="#f472b6" rx="0"/><rect x="792.5" y="216.9" width="32.0" height="8.3" fill="#f59e0b" rx="0"/><rect x="792.5" y="201.9" width="32.0" height="15.0" fill="#60a5fa" rx="0"/><rect x="792.5" y="192.3" width="32.0" height="9.6" fill="#34d399" rx="3"/><rect x="833.5" y="229.2" width="32.0" height="2.8" fill="#a78bfa" rx="0"/><rect x="833.5" y="224.4" width="32.0" height="4.7" fill="#f472b6" rx="0"/><rect x="833.5" y="214.8" width="32.0" height="9.6" fill="#f59e0b" rx="0"/><rect x="833.5" y="198.3" width="32.0" height="16.5" fill="#60a5fa" rx="0"/><rect x="833.5" y="187.3" width="32.0" height="11.0" fill="#34d399" rx="3"/><rect x="874.5" y="229.0" width="32.0" height="3.0" fill="#a78bfa" rx="0"/><rect x="874.5" y="223.3" width="32.0" height="5.7" fill="#f472b6" rx="0"/><rect x="874.5" y="211.4" width="32.0" height="11.9" fill="#f59e0b" rx="0"/><rect x="874.5" y="192.8" width="32.0" height="18.7" fill="#60a5fa" rx="0"/><rect x="874.5" y="179.5" width="32.0" height="13.2" fill="#34d399" rx="3"/><rect x="915.5" y="229.1" width="32.0" height="2.9" fill="#a78bfa" rx="0"/><rect x="915.5" y="223.9" width="32.0" height="5.3" fill="#f472b6" rx="0"/><rect x="915.5" y="212.1" width="32.0" height="11.8" fill="#f59e0b" rx="0"/><rect x="915.5" y="192.6" width="32.0" height="19.5" fill="#60a5fa" rx="0"/><rect x="915.5" y="180.3" width="32.0" height="12.3" fill="#34d399" rx="3"/><rect x="54.5" y="48.6" width="32.0" height="183.4" fill="transparent" data-i="0" class="dbar" style="cursor:pointer"/><rect x="95.5" y="91.3" width="32.0" height="140.7" fill="transparent" data-i="1" class="dbar" style="cursor:pointer"/><rect x="136.5" y="121.9" width="32.0" height="110.1" fill="transparent" data-i="2" class="dbar" style="cursor:pointer"/><rect x="177.5" y="123.7" width="32.0" height="108.3" fill="transparent" data-i="3" class="dbar" style="cursor:pointer"/><rect x="218.5" y="132.6" width="32.0" height="99.4" fill="transparent" data-i="4" class="dbar" style="cursor:pointer"/><rect x="259.5" y="115.1" width="32.0" height="116.9" fill="transparent" data-i="5" class="dbar" style="cursor:pointer"/><rect x="300.5" y="35.8" width="32.0" height="196.2" fill="transparent" data-i="6" class="dbar" style="cursor:pointer"/><rect x="341.5" y="153.5" width="32.0" height="78.5" fill="transparent" data-i="7" class="dbar" style="cursor:pointer"/><rect x="382.5" y="174.1" width="32.0" height="57.9" fill="transparent" data-i="8" class="dbar" style="cursor:pointer"/><rect x="423.5" y="178.2" width="32.0" height="53.8" fill="transparent" data-i="9" class="dbar" style="cursor:pointer"/><rect x="464.5" y="179.1" width="32.0" height="52.9" fill="transparent" data-i="10" class="dbar" style="cursor:pointer"/><rect x="505.5" y="179.7" width="32.0" height="52.3" fill="transparent" data-i="11" class="dbar" style="cursor:pointer"/><rect x="546.5" y="179.8" width="32.0" height="52.2" fill="transparent" data-i="12" class="dbar" style="cursor:pointer"/><rect x="587.5" y="174.8" width="32.0" height="57.2" fill="transparent" data-i="13" class="dbar" style="cursor:pointer"/><rect x="628.5" y="182.0" width="32.0" height="50.0" fill="transparent" data-i="14" class="dbar" style="cursor:pointer"/><rect x="669.5" y="191.2" width="32.0" height="40.8" fill="transparent" data-i="15" class="dbar" style="cursor:pointer"/><rect x="710.5" y="195.0" width="32.0" height="37.0" fill="transparent" data-i="16" class="dbar" style="cursor:pointer"/><rect x="751.5" y="197.0" width="32.0" height="35.0" fill="transparent" data-i="17" class="dbar" style="cursor:pointer"/><rect x="792.5" y="192.3" width="32.0" height="39.7" fill="transparent" data-i="18" class="dbar" style="cursor:pointer"/><rect x="833.5" y="187.3" width="32.0" height="44.7" fill="transparent" data-i="19" class="dbar" style="cursor:pointer"/><rect x="874.5" y="179.5" width="32.0" height="52.5" fill="transparent" data-i="20" class="dbar" style="cursor:pointer"/><rect x="915.5" y="180.3" width="32.0" height="51.7" fill="transparent" data-i="21" class="dbar" style="cursor:pointer"/><text x="70.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/1</text><text x="111.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/2</text><text x="152.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/3</text><text x="193.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/4</text><text x="234.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/5</text><text x="275.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/6</text><text x="316.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/7</text><text x="357.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/8</text><text x="398.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/9</text><text x="439.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/10</text><text x="480.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/11</text><text x="521.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/12</text><text x="562.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/13</text><text x="603.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/14</text><text x="644.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/15</text><text x="685.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/16</text><text x="726.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/17</text><text x="767.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/18</text><text x="808.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/19</text><text x="849.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/20</text><text x="890.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/21</text><text x="931.5" y="255" text-anchor="middle" fill="#6b82a0" font-size="9" font-family="Inter,sans-serif">3/22</text><rect x="50" y="6" width="9" height="9" rx="2" fill="#34d399"/><text x="63" y="15" fill="#c0cfe0" font-size="11" font-family="Noto Sans KR,sans-serif">클렌징</text><rect x="118" y="6" width="9" height="9" rx="2" fill="#60a5fa"/><text x="131" y="15" fill="#c0cfe0" font-size="11" font-family="Noto Sans KR,sans-serif">베이스/페이스</text><rect x="238" y="6" width="9" height="9" rx="2" fill="#f59e0b"/><text x="251" y="15" fill="#c0cfe0" font-size="11" font-family="Noto Sans KR,sans-serif">립</text><rect x="276" y="6" width="9" height="9" rx="2" fill="#f472b6"/><text x="289" y="15" fill="#c0cfe0" font-size="11" font-family="Noto Sans KR,sans-serif">아이</text><rect x="314" y="6" width="9" height="9" rx="2" fill="#a78bfa"/><text x="327" y="15" fill="#c0cfe0" font-size="11" font-family="Noto Sans KR,sans-serif">소품</text><line x1="50" y1="24" x2="50" y2="232" stroke="rgba(255,255,255,.12)" stroke-width="1"/><line x1="50" y1="232" x2="952" y2="232" stroke="rgba(255,255,255,.12)" stroke-width="1"/></svg></div>
+    </div>
+    <div class="card">
+      <div class="ct">채널 매출 구성비</div>
+      <div class="cs">3월 MTD 기준</div>
+      <div style="display:flex;align-items:center;justify-content:center;padding:8px 0"><svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" style="width:140px;height:140px;display:block;margin:0 auto">
+  <path d="M80.00,14.00 A66,66 0 1,1 18.63,104.30 L40.95,95.46 A42,42 0 1,0 80.00,38.00 Z" fill="#f5a623"/>
+  <path d="M18.63,104.30 A66,66 0 0,1 80.00,14.00 L80.00,38.00 A42,42 0 0,0 40.95,95.46 Z" fill="#4fa8ff"/>
+  <text x="80" y="76" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700" font-family="Inter,sans-serif">60.06억</text>
+  <text x="80" y="93" text-anchor="middle" fill="#7a90aa" font-size="10" font-family="Inter,sans-serif">총 매출</text>
+</svg></div>
+      <div style="margin-top:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bdr)">
+          <span style="display:flex;align-items:center;gap:7px;font-size:13px"><span style="width:10px;height:10px;border-radius:50%;background:#f5a623;flex-shrink:0;display:inline-block"></span>오프라인</span>
+          <span style="font-family:'Inter',sans-serif;font-weight:700;font-size:13px">41.42억 <span style="color:var(--mu);font-size:11px">69.0%</span></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bdr)">
+          <span style="display:flex;align-items:center;gap:7px;font-size:13px"><span style="width:10px;height:10px;border-radius:50%;background:#4fa8ff;flex-shrink:0;display:inline-block"></span>온라인</span>
+          <span style="font-family:'Inter',sans-serif;font-weight:700;font-size:13px">18.64억 <span style="color:var(--mu);font-size:11px">31.0%</span></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0">
+          <span style="font-size:12px;color:var(--mu)">총 합산</span>
+          <span style="font-family:'Inter',sans-serif;font-weight:800;font-size:14px;color:#fff">60.06억</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ WEEKLY -->
+  <div class="sl">주차별 스냅샷</div>
+  <div class="wg">
+    <div class="wc" style="border-top:2px solid var(--oli)"><div class="wn">WK 1 · 3/1–3/7</div><div class="wt">33.52억</div><div class="wd">오프라인 <b style="color:var(--amb)">23.39억</b><br>온라인 <b style="color:var(--blu)">10.13억</b><br>일평균 4.79억</div></div>
+    <div class="wc" style="border-top:2px solid var(--blu)"><div class="wn">WK 2 · 3/8–3/14</div><div class="wt">14.21억</div><div class="wd">오프라인 <b style="color:var(--amb)">7.96억</b><br>온라인 <b style="color:var(--blu)">6.25억</b><br>일평균 2.03억</div></div>
+    <div class="wc" style="border-top:2px solid var(--pur)"><div class="wn">WK 3 · 3/15–3/21</div><div class="wt">10.52억</div><div class="wd">오프라인 <b style="color:var(--amb)">8.59억</b><br>온라인 <b style="color:var(--blu)">1.93억</b><br>일평균 1.50억</div></div>
+    <div class="wc" style="border-top:2px solid var(--mu)"><div class="wn">WK 4 · 3/22 (진행중)</div><div class="wt">1.82억</div><div class="wd">오프라인 <b style="color:var(--amb)">1.48억</b><br>온라인 <b style="color:var(--blu)">0.33억</b><br><span style="color:var(--amb)">진행중</span></div></div>
+  </div>
+
+  <!-- ⑤ INSIGHTS -->
+  <div class="sl">임원 인사이트</div>
+  <div class="g3">
+    <div>
+      <div class="ins" style="--ic:#22d3a5"><div class="it">🚀 WK1 집중도 매우 높음</div><div class="ib">1주차에 전체 MTD의 <b style="color:#fff">55.8%</b> 집중. 3/1 단일일 8.19억 최고치. 월초 시즌·프로모션 영향.</div></div>
+      <div class="ins" style="--ic:#f5a623"><div class="it">🏪 오프라인 채널 압도적 우위</div><div class="ib">오프라인 전체의 <b style="color:#fff">69%</b> 차지. WK3 이후 온라인 비중 18%로 급감 — 채널 전략 검토 필요.</div></div>
+    </div>
+    <div>
+      <div class="ins" style="--ic:#4fa8ff"><div class="it">📉 온라인 WK3 급격히 감소</div><div class="ib">온라인 WK1 10.1억 → WK3 1.9억으로 <b style="color:#fff">81% 감소</b>. 구조적 요인 점검 및 대응 필요.</div></div>
+      <div class="ins" style="--ic:#8ebc3f"><div class="it">🏆 베이스/페이스 1위, 목표 미달</div><div class="ib">총 23.16억 (38.6%)으로 매출 1위지만 목표 대비 <b style="color:#f87171">59.2%</b> — 최대 위험 카테고리.</div></div>
+    </div>
+    <div>
+      <div class="ins" style="--ic:#f472b6"><div class="it">💄 립 오프라인 강세</div><div class="ib">립 오프라인 비중 <b style="color:#fff">78.8%</b>로 전 카테고리 최고. 체험 구매 패턴 반영.</div></div>
+      <div class="ins" style="--ic:#a78bfa"><div class="it">✅ 아이 유일 목표 초과 달성</div><div class="ib">아이 113.7% 달성 (6.04억/5.31억 목표). 오프라인 126.1%로 견인.</div></div>
+    </div>
+  </div>
+
+</div></div>
+
+<!-- ══════════════════════════════════ TAB 2 ══ -->
+<div class="pg" id="t2"><div class="wrap">
+  <div class="sl">채널별 KPI · 3월 MTD</div>
+  <div class="krow">
+    <div class="kpi" style="--kc:#f5a623"><div class="kl">오프라인 합계</div><div class="kv">41.42<span class="u">억</span></div><div class="kn">전체의 69.0%</div></div>
+    <div class="kpi" style="--kc:#f5a623"><div class="kl">오프라인 일평균</div><div class="kv">1.88<span class="u">억</span></div><div class="kn">22일 기준</div></div>
+    <div class="kpi" style="--kc:#4fa8ff"><div class="kl">온라인 합계</div><div class="kv">18.64<span class="u">억</span></div><div class="kn">전체의 31.0%</div></div>
+    <div class="kpi" style="--kc:#4fa8ff"><div class="kl">온라인 일평균</div><div class="kv">0.85<span class="u">억</span></div><div class="kn">22일 기준</div></div>
+    <div class="kpi" style="--kc:#22d3a5"><div class="kl">채널 갭</div><div class="kv">22.78<span class="u">억</span></div><div class="kn">오프라인 우위</div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="ct">주차별 채널 매출 비교</div><div class="cs">단위: 억원</div><canvas id="cChWk" height="220"></canvas></div>
+    <div class="card"><div class="ct">주차별 온라인 비중 추이</div><div class="cs">온라인 매출 비율 (%)</div><canvas id="cOnlineRatio" height="220"></canvas></div>
+  </div>
+  <div class="card gf"><div class="ct">채널별 일별 매출 트렌드</div><div class="cs">3월 1–22일 · 단위: 만원</div><canvas id="cChDaily" height="155"></canvas></div>
+  <div class="g2">
+    <div class="card"><div class="ct">오프라인 주차별 카테고리</div><div class="cs">단위: 억원</div>
+      <table class="tbl"><thead><tr><th>카테고리</th><th>WK1</th><th>WK2</th><th>WK3</th><th>WK4</th><th>합계</th></tr></thead>
+      <tbody>
+        <tr><td>베이스/페이스</td><td>9.15</td><td>2.98</td><td>3.15</td><td>0.56</td><td>15.83</td></tr>
+        <tr><td>클렌징</td><td>6.81</td><td>1.75</td><td>2.03</td><td>0.35</td><td>10.94</td></tr>
+        <tr><td>립</td><td>4.08</td><td>1.83</td><td>1.95</td><td>0.33</td><td>8.19</td></tr>
+        <tr><td>아이</td><td>2.40</td><td>0.95</td><td>0.97</td><td>0.16</td><td>4.49</td></tr>
+        <tr><td>소품</td><td>0.95</td><td>0.45</td><td>0.49</td><td>0.08</td><td>1.96</td></tr>
+        <tr class="tr"><td>합계</td><td>23.39</td><td>7.96</td><td>8.59</td><td>1.48</td><td>41.42</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card"><div class="ct">온라인 주차별 카테고리</div><div class="cs">단위: 억원</div>
+      <table class="tbl"><thead><tr><th>카테고리</th><th>WK1</th><th>WK2</th><th>WK3</th><th>WK4</th><th>합계</th></tr></thead>
+      <tbody>
+        <tr><td>베이스/페이스</td><td>4.02</td><td>2.37</td><td>0.82</td><td>0.13</td><td>7.33</td></tr>
+        <tr><td>클렌징</td><td>3.83</td><td>2.40</td><td>0.54</td><td>0.08</td><td>6.84</td></tr>
+        <tr><td>립</td><td>1.14</td><td>0.68</td><td>0.29</td><td>0.08</td><td>2.19</td></tr>
+        <tr><td>아이</td><td>0.82</td><td>0.55</td><td>0.16</td><td>0.02</td><td>1.55</td></tr>
+        <tr><td>소품</td><td>0.33</td><td>0.26</td><td>0.12</td><td>0.02</td><td>0.72</td></tr>
+        <tr class="tr"><td>합계</td><td>10.13</td><td>6.25</td><td>1.93</td><td>0.33</td><td>18.64</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══════════════════════════════════ TAB 3 ══ -->
+<div class="pg" id="t3"><div class="wrap">
+  <div class="sl">카테고리 KPI · 3월 MTD</div>
+  <div class="krow">
+    <div class="kpi" style="--kc:#60a5fa"><div class="kl">베이스/페이스</div><div class="kv">23.16<span class="u">억</span></div><div class="kn"><span class="up">38.6%</span> 비중</div></div>
+    <div class="kpi" style="--kc:#34d399"><div class="kl">클렌징</div><div class="kv">17.79<span class="u">억</span></div><div class="kn"><span class="up">29.6%</span> 비중</div></div>
+    <div class="kpi" style="--kc:#f472b6"><div class="kl">립</div><div class="kv">10.39<span class="u">억</span></div><div class="kn"><span class="wa">17.3%</span> 비중</div></div>
+    <div class="kpi" style="--kc:#a78bfa"><div class="kl">아이</div><div class="kv">6.04<span class="u">억</span></div><div class="kn"><span class="wa">10.1%</span> 비중</div></div>
+    <div class="kpi" style="--kc:#fb923c"><div class="kl">소품</div><div class="kv">2.68<span class="u">억</span></div><div class="kn"><span class="dn">4.5%</span> 비중</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:5fr 7fr;gap:18px;margin-bottom:24px">
+    <div class="card"><div class="ct">카테고리별 총 매출</div><div class="cs">온+오프 합산 · 단위: 억원</div><canvas id="cCatTotal" height="240"></canvas></div>
+    <div class="card"><div class="ct">카테고리별 채널 구성</div><div class="cs">오프라인 vs 온라인 · 단위: 억원</div><canvas id="cCatStack" height="240"></canvas></div>
+  </div>
+  <div class="card gf"><div class="ct">카테고리별 세부 현황</div><div class="cs">3월 MTD · 단위: 억원</div>
+    <table class="tbl"><thead><tr><th>카테고리</th><th>오프라인</th><th>온라인</th><th>합계</th><th>전체비중</th><th>오프비중</th><th>온비중</th></tr></thead>
+    <tbody>
+      <tr><td><span style="color:#60a5fa">● </span>베이스/페이스</td><td>15.83억</td><td>7.33억</td><td><b>23.16억</b></td><td><span class="up">38.6%</span></td><td>68.3%</td><td>31.7%</td></tr>
+      <tr><td><span style="color:#34d399">● </span>클렌징</td><td>10.94억</td><td>6.84억</td><td><b>17.79억</b></td><td><span class="up">29.6%</span></td><td>61.5%</td><td>38.5%</td></tr>
+      <tr><td><span style="color:#f472b6">● </span>립</td><td>8.19억</td><td>2.19억</td><td><b>10.39억</b></td><td><span class="wa">17.3%</span></td><td>78.8%</td><td>21.2%</td></tr>
+      <tr><td><span style="color:#a78bfa">● </span>아이</td><td>4.49억</td><td>1.55억</td><td><b>6.04억</b></td><td><span class="wa">10.1%</span></td><td>74.3%</td><td>25.7%</td></tr>
+      <tr><td><span style="color:#fb923c">● </span>소품</td><td>1.96억</td><td>0.72억</td><td><b>2.68억</b></td><td><span class="dn">4.5%</span></td><td>73.1%</td><td>26.9%</td></tr>
+      <tr class="tr"><td>합계</td><td>41.42억</td><td>18.64억</td><td><b>60.06억</b></td><td>100%</td><td>69.0%</td><td>31.0%</td></tr>
+    </tbody></table>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="ct">오프라인 카테고리 구성비</div><div class="cs">오프라인 41.42억 기준</div>
+      <div style="margin-top:4px">
+        <div class="br"><div class="blr"><span class="bn" style="color:#60a5fa">베이스/페이스</span><span class="bv">15.83억 <span style="color:var(--mu)">38.2%</span></span></div><div class="bt"><div class="bf" style="width:100%;background:#60a5fa"></div></div></div>
+        <div class="br"><div class="blr"><span class="bn" style="color:#34d399">클렌징</span><span class="bv">10.94억 <span style="color:var(--mu)">26.4%</span></span></div><div class="bt"><div class="bf" style="width:69%;background:#34d399"></div></div></div>
+        <div class="br"><div class="blr"><span class="bn" style="color:#f472b6">립</span><span class="bv">8.19억 <span style="color:var(--mu)">19.8%</span></span></div><div class="bt"><div class="bf" style="width:51.8%;background:#f472b6"></div></div></div>
+        <div class="br"><div class="blr"><span class="bn" style="color:#a78bfa">아이</span><span class="bv">4.49억 <span style="color:var(--mu)">10.8%</span></span></div><div class="bt"><div class="bf" style="width:28.4%;background:#a78bfa"></div></div></div>
+        <div class="br"><div class="blr"><span class="bn" style="color:#fb923c">소품</span><span class="bv">1.96억 <span style="color:var(--mu)">4.7%</span></span></div><div class="bt"><div class="bf" style="width:12.4%;background:#fb923c"></div></div></div>
+      </div>
+    </div>
+    <div class="card"><div class="ct">온라인 카테고리 구성비</div><div class="cs">온라인 18.64억 기준</div>
+      <div style="margin-top:4px">
+        <div class="br"><div class="blr"><span class="bn" style="color:#60a5fa">베이스/페이스</span><span class="bv">7.33억 <span style="color:var(--mu)">39.3%</span></span></div><div class="bt"><div class="bf" style="width:100%;background:#60a5fa"></div></div></div>
+        <div class="br"><div class="blr"><span class="bn" style="color:#34d399">클렌징</span><span class="bv">6.84억 <span style="color:var(--mu)">36.7%</span></span></div><div class="bt"><div class="bf" style="width:93.3%;background:#34d399"></div></div></div>
+        <div class="br"><div class="blr"><span class="bn" style="color:#f472b6">립</span><span class="bv">2.19억 <span style="color:var(--mu)">11.7%</span></span></div><div class="bt"><div class="bf" style="width:29.9%;background:#f472b6"></div></div></div>
+        <div class="br"><div class="blr"><span class="bn" style="color:#a78bfa">아이</span><span class="bv">1.55억 <span style="color:var(--mu)">8.3%</span></span></div><div class="bt"><div class="bf" style="width:21.1%;background:#a78bfa"></div></div></div>
+        <div class="br"><div class="blr"><span class="bn" style="color:#fb923c">소품</span><span class="bv">0.72억 <span style="color:var(--mu)">3.9%</span></span></div><div class="bt"><div class="bf" style="width:9.8%;background:#fb923c"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══════════════════════════════════ TAB 4 ══ -->
+<div class="pg" id="t4"><div class="wrap">
+  <div class="sl">주차별 상세 분석</div>
+  <div class="g2">
+    <div class="card"><div class="ct">주차별 오프라인 카테고리 매출</div><div class="cs">단위: 억원 · 누적 스택</div><canvas id="cWkOff" height="250"></canvas></div>
+    <div class="card"><div class="ct">주차별 온라인 카테고리 매출</div><div class="cs">단위: 억원 · 누적 스택</div><canvas id="cWkOn" height="250"></canvas></div>
+  </div>
+  <div class="card gf"><div class="ct">주차별 전체 현황</div><div class="cs">오프+온 합산 · 단위: 억원</div>
+    <table class="tbl"><thead><tr><th>주차</th><th>기간</th><th>오프라인</th><th>온라인</th><th>합계</th><th>온라인비중</th><th>일평균</th></tr></thead>
+    <tbody>
+      <tr><td><b>WK 1</b></td><td style="color:var(--mu)">3/1 – 3/7</td><td>23.39억</td><td>10.13억</td><td><b style="color:var(--oli)">33.52억</b></td><td><span class="up">30.2%</span></td><td>4.79억</td></tr>
+      <tr><td><b>WK 2</b></td><td style="color:var(--mu)">3/8 – 3/14</td><td>7.96억</td><td>6.25억</td><td><b>14.21억</b></td><td><span class="up">44.0%</span></td><td>2.03억</td></tr>
+      <tr><td><b>WK 3</b></td><td style="color:var(--mu)">3/15 – 3/21</td><td>8.59억</td><td>1.93억</td><td><b>10.52억</b></td><td><span class="dn">18.4%</span></td><td>1.50억</td></tr>
+      <tr><td><b>WK 4</b></td><td style="color:var(--mu)">3/22 (진행중)</td><td>1.48억</td><td>0.33억</td><td><b>1.82억</b></td><td class="wa">18.4%</td><td>1.82억</td></tr>
+      <tr class="tr"><td>MTD 합계</td><td>3/1 – 3/22</td><td>41.42억</td><td>18.64억</td><td><b>60.06억</b></td><td>31.0%</td><td>2.73억</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card gf"><div class="ct">일별 매출 상세</div><div class="cs">3월 1–22일 · 단위: 만원</div>
+    <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>날짜</th><th>WK</th><th>오프라인</th><th>온라인</th><th>합계</th><th>온라인비중</th></tr></thead><tbody id="dtbl"></tbody></table></div>
+  </div>
+</div></div>
+
+<div class="footer">OliveYoung Monthly Sales Report · 2026년 3월 · 기준: 3월 22일 (MTD) · 올리브영 온/오프라인 실적 기반</div>
+
+<script>
+Chart.defaults.color='#7a90aa';
+Chart.defaults.font.family="'Inter','Noto Sans KR',sans-serif";
+
+const PAL=['#60a5fa','#34d399','#f472b6','#a78bfa','#fb923c'];
+const CATS=['베이스/페이스','클렌징','립','아이','소품'];
+const DT=['3/1','3/2','3/3','3/4','3/5','3/6','3/7','3/8','3/9','3/10','3/11','3/12','3/13','3/14','3/15','3/16','3/17','3/18','3/19','3/20','3/21','3/22'];
+const OD=[49159,34139,26118,24790,21653,27149,50898,11860,9243,9727,10121,10375,12294,15936,13721,10804,10555,9760,11342,13016,16659,14843];
+const ND=[15223,15234,12530,13219,13242,13869,17970,15699,11066,9163,8460,7981,6018,4135,3814,3501,2435,2532,2605,2664,1764,3314];
+const OWK=[23.39,7.96,8.59,1.48], NWK=[10.13,6.25,1.93,0.33];
+const OCWK={'베이스/페이스':[9.149,2.976,3.145,0.558],'클렌징':[6.812,1.751,2.028,0.354],'립':[4.082,1.831,1.950,0.331],'아이':[2.399,0.951,0.974,0.163],'소품':[0.950,0.447,0.489,0.078]};
+const NCWK={'베이스/페이스':[4.017,2.371,0.821,0.125],'클렌징':[3.831,2.395,0.539,0.079],'립':[1.139,0.677,0.294,0.083],'아이':[0.816,0.553,0.162,0.022],'소품':[0.326,0.256,0.115,0.022]};
+const CR={}, ini={}, gc='rgba(255,255,255,.05)', tc='#7a90aa';
+
+function showTab(id,btn){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+  if(!ini[id]){try{({t1:i1,t2:i2,t3:i3,t4:i4})[id]();}catch(e){console.warn(e);}ini[id]=true;}
+}
+function mk(id,cfg){const el=document.getElementById(id);if(!el)return null;if(CR[id])CR[id].destroy();CR[id]=new Chart(el,cfg);return CR[id];}
+
+function tt(ctx,lb,od,nd){
+  const el=document.getElementById('tt');
+  const {chart,tooltip}=ctx;
+  if(tooltip.opacity===0){el.style.display='none';return;}
+  const i=tooltip.dataIndex,o=od[i],n=nd[i],t=o+n;
+  el.innerHTML=`<div class="th">${lb[i]}</div><table style="width:100%;border-collapse:collapse"><tr style="line-height:2.1"><td style="color:#f5a623">● 오프라인</td><td style="text-align:right;padding-left:20px;font-weight:700">${o.toLocaleString()}만</td></tr><tr style="line-height:2.1"><td style="color:#4fa8ff">● 온라인</td><td style="text-align:right;padding-left:20px;font-weight:700">${n.toLocaleString()}만</td></tr><tr style="border-top:1px solid rgba(255,255,255,.1);line-height:2.2"><td style="color:#fde047;font-weight:700">합계</td><td style="text-align:right;color:#fde047;font-weight:700;padding-left:20px">${t.toLocaleString()}만</td></tr></table>`;
+  el.style.display='block';
+  const r=chart.canvas.getBoundingClientRect();
+  let x=r.left+tooltip.caretX+18,y=r.top+tooltip.caretY-22;
+  if(x+230>window.innerWidth)x=r.left+tooltip.caretX-240;
+  if(y<10)y=10;
+  el.style.left=x+'px';el.style.top=y+'px';
+}
+
+function i1(){
+  // Pure SVG stacked bar — no Chart.js sizing dependency
+  const CAT_DAILY = [
+    {n:'클렌징',      c:'#34d399', d:[216415273,156967610,130498319,124418945,104775318,129655200,201567163,86238464,73180955,57739054,52093772,53079382,45697864,46512090,39620564,33420255,33029527,31762391,33793763,38593718,46489764,43232145]},
+    {n:'베이스/페이스',c:'#60a5fa', d:[248150636,199896109,148973319,147966736,139397300,159802318,272322345,106981691,70693827,71416291,71103272,67052100,69913818,77588200,69511254,56617818,48915345,45654909,52512909,57803428,65600509,68377627]},
+    {n:'립',          c:'#f59e0b', d:[101622764,75155700,58863172,56012782,53098073,64033100,113318209,43308755,31451909,31112045,32902228,33025782,36393690,42585837,37951381,28854037,26892909,26026454,29136564,33845182,41695200,41408727]},
+    {n:'아이',        c:'#f472b6', d:[56613818,45543427,34429036,37596609,35185618,39206055,72892845,27084600,19641782,19129945,20123818,20632618,20712663,23073182,19103364,16210090,13846545,12500273,15568545,16580273,19852728,18476000]},
+    {n:'소품',        c:'#a78bfa', d:[21017445,16171009,13709091,14104091,16499090,17485627,28582782,11976327,8112727,9495909,9581818,9775910,10396363,10949545,9164546,7951364,7224091,6976363,8462727,9972727,10585909,10068636]}
+  ];
+  const DAYS = 22;
+  const totals = Array.from({length:DAYS},(_,i)=>CAT_DAILY.reduce((s,c)=>s+c.d[i],0));
+  const maxT = Math.max(...totals);
+
+  const W=820, H=230, PL=54, PR=12, PT=24, PB=30;
+  const cW=W-PL-PR, cH=H-PT-PB;
+  const barW = (cW/DAYS)*0.72;
+  const gap  = (cW/DAYS)*(1-0.72)/2;
+  const xb   = i => PL + i*(cW/DAYS) + gap;
+  const bh   = v => (v/maxT)*cH;
+
+  // grid lines & y labels
+  const steps = [0,1e8,2e8,3e8,4e8,5e8,6e8,7e8];
+  let grid='', ylab='';
+  steps.forEach(v=>{
+    if(v>maxT*1.05) return;
+    const yy = (PT+cH - (v/maxT)*cH).toFixed(1);
+    grid += `<line x1="${PL}" y1="${yy}" x2="${W-PR}" y2="${yy}" stroke="rgba(255,255,255,.05)" stroke-width="1"/>`;
+    const lbl = v===0?'0':(v/1e8).toFixed(0)+'억';
+    ylab += `<text x="${PL-5}" y="${parseFloat(yy)+4}" text-anchor="end" fill="#7a90aa" font-size="10" font-family="Inter,sans-serif">${lbl}</text>`;
+  });
+
+  // bars
+  let bars='';
+  for(let i=0;i<DAYS;i++){
+    let yOff=0;
+    // draw from bottom up
+    for(let ci=CAT_DAILY.length-1;ci>=0;ci--){
+      const v=CAT_DAILY[ci].d[i];
+      const h=bh(v);
+      yOff+=h;
+      const rx=i===0||i===DAYS-1?2:1;
+      bars+=`<rect x="${xb(i).toFixed(1)}" y="${(PT+cH-yOff).toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" fill="${CAT_DAILY[ci].c}" rx="${ci===0?rx:0}"/>`;
+    }
+  }
+
+  // x labels (every 2nd)
+  let xlab='';
+  const lbls=['3/1','3/2','3/3','3/4','3/5','3/6','3/7','3/8','3/9','3/10','3/11','3/12','3/13','3/14','3/15','3/16','3/17','3/18','3/19','3/20','3/21','3/22'];
+  lbls.forEach((l,i)=>{
+    if(i%2===0) xlab+=`<text x="${(xb(i)+barW/2).toFixed(1)}" y="${H-6}" text-anchor="middle" fill="#7a90aa" font-size="9" font-family="Inter,sans-serif">${l}</text>`;
+  });
+
+  // legend
+  let leg=''; const lx=[40,140,230,290,340];
+  const lnames=['클렌징','베이스/페이스','립','아이','소품'];
+  const lcols=['#34d399','#60a5fa','#f59e0b','#f472b6','#a78bfa'];
+  const loffsets=[0,68,185,225,263];
+  loffsets.forEach((ox,i)=>{
+    leg+=`<rect x="${PL+ox}" y="4" width="10" height="10" rx="2" fill="${lcols[i]}"/>`;
+    leg+=`<text x="${PL+ox+14}" y="13" fill="#c0cfe0" font-size="11" font-family="Noto Sans KR,sans-serif">${lnames[i]}</text>`;
+  });
+
+  const svg=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;height:200px">
+    ${grid}${ylab}${bars}${xlab}${leg}
+    <line x1="${PL}" y1="${PT}" x2="${PL}" y2="${PT+cH}" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+    <line x1="${PL}" y1="${PT+cH}" x2="${W-PR}" y2="${PT+cH}" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+  </svg>`;
+  document.getElementById('dailyChartWrap').innerHTML=svg;
+
+  mk('cMix',{type:'doughnut',data:{labels:['오프라인','온라인'],datasets:[{data:[41.42,18.64],backgroundColor:['#f5a623','#4fa8ff'],borderWidth:0,hoverOffset:6}]},options:{responsive:false,cutout:'68%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toFixed(2)}억 (${(c.parsed/60.06*100).toFixed(1)}%)`}}}}});
+}
+
+function i2(){
+  mk('cChWk',{type:'bar',data:{labels:['WK1','WK2','WK3','WK4'],datasets:[{label:'오프라인',data:OWK,backgroundColor:'rgba(245,166,35,.85)',borderRadius:4,stack:'a'},{label:'온라인',data:NWK,backgroundColor:'rgba(79,168,255,.85)',borderRadius:4,stack:'a'}]},options:{responsive:true,plugins:{legend:{labels:{boxWidth:10,font:{size:12}}}},scales:{y:{ticks:{callback:v=>v+'억',color:tc},grid:{color:gc},stacked:true},x:{ticks:{color:tc},grid:{color:'transparent'},stacked:true}}}});
+  const r=NWK.map((n,i)=>+((n/(NWK[i]+OWK[i]))*100).toFixed(1));
+  mk('cOnlineRatio',{type:'line',data:{labels:['WK1','WK2','WK3','WK4'],datasets:[{label:'온라인 비중',data:r,borderColor:'#4fa8ff',backgroundColor:'rgba(79,168,255,.1)',fill:true,tension:.4,pointRadius:6,pointHoverRadius:8,borderWidth:2.5}]},options:{responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` 온라인 비중: ${c.parsed.y}%`}}},scales:{y:{min:0,max:60,ticks:{callback:v=>v+'%',color:tc},grid:{color:gc}},x:{ticks:{color:tc},grid:{color:gc}}}}});
+  mk('cChDaily',{type:'bar',data:{labels:DT,datasets:[{label:'오프라인',data:OD,backgroundColor:'rgba(245,166,35,.8)',stack:'a'},{label:'온라인',data:ND,backgroundColor:'rgba(79,168,255,.8)',stack:'a'}]},options:{responsive:true,plugins:{legend:{labels:{boxWidth:10,font:{size:12}}}},scales:{y:{ticks:{callback:v=>v.toLocaleString()+'만',color:tc,font:{size:10}},grid:{color:gc},stacked:true},x:{ticks:{color:tc,font:{size:9}},grid:{color:'transparent'},stacked:true}}}});
+}
+
+function i3(){
+  const co=[15.83,10.94,8.19,4.49,1.96],cn=[7.33,6.84,2.19,1.55,0.72];
+  const ct=co.map((v,i)=>+(v+cn[i]).toFixed(2));
+  mk('cCatTotal',{type:'bar',data:{labels:CATS,datasets:[{label:'총 매출',data:ct,backgroundColor:PAL,borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.x.toFixed(2)}억`}}},scales:{x:{ticks:{callback:v=>v+'억',color:tc},grid:{color:gc}},y:{ticks:{color:'#dde6f5',font:{size:13}},grid:{color:'transparent'}}}}});
+  mk('cCatStack',{type:'bar',data:{labels:CATS,datasets:[{label:'오프라인',data:co,backgroundColor:'rgba(245,166,35,.85)',borderRadius:4,stack:'a'},{label:'온라인',data:cn,backgroundColor:'rgba(79,168,255,.75)',borderRadius:4,stack:'a'}]},options:{responsive:true,plugins:{legend:{labels:{boxWidth:10,font:{size:12}}}},scales:{y:{ticks:{callback:v=>v+'억',color:tc},grid:{color:gc},stacked:true},x:{ticks:{color:tc,font:{size:12}},grid:{color:'transparent'},stacked:true}}}});
+}
+
+function i4(){
+  mk('cWkOff',{type:'bar',data:{labels:['WK1','WK2','WK3','WK4'],datasets:CATS.map((c,i)=>({label:c,data:OCWK[c],backgroundColor:PAL[i]+'cc',borderRadius:i===4?4:0,stack:'a'}))},options:{responsive:true,plugins:{legend:{labels:{boxWidth:10,font:{size:11}}}},scales:{y:{ticks:{callback:v=>v+'억',color:tc,font:{size:10}},grid:{color:gc},stacked:true},x:{ticks:{color:tc},grid:{color:'transparent'},stacked:true}}}});
+  mk('cWkOn',{type:'bar',data:{labels:['WK1','WK2','WK3','WK4'],datasets:CATS.map((c,i)=>({label:c,data:NCWK[c],backgroundColor:PAL[i]+'cc',borderRadius:i===4?4:0,stack:'a'}))},options:{responsive:true,plugins:{legend:{labels:{boxWidth:10,font:{size:11}}}},scales:{y:{ticks:{callback:v=>v+'억',color:tc,font:{size:10}},grid:{color:gc},stacked:true},x:{ticks:{color:tc},grid:{color:'transparent'},stacked:true}}}});
+  const WM=[1,1,1,1,1,1,1,2,2,2,2,2,2,2,3,3,3,3,3,3,3,4];
+  const FD=['3월 1일','3월 2일','3월 3일','3월 4일','3월 5일','3월 6일','3월 7일','3월 8일','3월 9일','3월 10일','3월 11일','3월 12일','3월 13일','3월 14일','3월 15일','3월 16일','3월 17일','3월 18일','3월 19일','3월 20일','3월 21일','3월 22일'];
+  let rows='';
+  FD.forEach((d,i)=>{const o=OD[i],n=ND[i],t=o+n,p=(n/t*100).toFixed(1);rows+=`<tr><td>${d}</td><td style="text-align:center;color:var(--mu)">WK${WM[i]}</td><td style="color:#f5a623">${o.toLocaleString()}만</td><td style="color:#4fa8ff">${n.toLocaleString()}만</td><td style="font-weight:700">${t.toLocaleString()}만</td><td>${p}%</td></tr>`;});
+  document.getElementById('dtbl').innerHTML=rows;
+}
+
+requestAnimationFrame(()=>{ i1(); ini['t1']=true; });
+
+// === Daily bar tooltip ===
+var _DN=["클렌징", "베이스/페이스", "립", "아이", "소품"];
+var _DC=["#34d399", "#60a5fa", "#f59e0b", "#f472b6", "#a78bfa"];
+var _DD=[[216415273, 156967610, 130498319, 124418945, 104775318, 129655200, 201567163, 86238464, 73180955, 57739054, 52093772, 53079382, 45697864, 46512090, 39620564, 33420255, 33029527, 31762391, 33793763, 38593718, 46489764, 43232145], [248150636, 199896109, 148973319, 147966736, 139397300, 159802318, 272322345, 106981691, 70693827, 71416291, 71103272, 67052100, 69913818, 77588200, 69511254, 56617818, 48915345, 45654909, 52512909, 57803428, 65600509, 68377627], [101622764, 75155700, 58863172, 56012782, 53098073, 64033100, 113318209, 43308755, 31451909, 31112045, 32902228, 33025782, 36393690, 42585837, 37951381, 28854037, 26892909, 26026454, 29136564, 33845182, 41695200, 41408727], [56613818, 45543427, 34429036, 37596609, 35185618, 39206055, 72892845, 27084600, 19641782, 19129945, 20123818, 20632618, 20712663, 23073182, 19103364, 16210090, 13846545, 12500273, 15568545, 16580273, 19852728, 18476000], [21017445, 16171009, 13709091, 14104091, 16499090, 17485627, 28582782, 11976327, 8112727, 9495909, 9581818, 9775910, 10396363, 10949545, 9164546, 7951364, 7224091, 6976363, 8462727, 9972727, 10585909, 10068636]];
+var _DL=["3/1", "3/2", "3/3", "3/4", "3/5", "3/6", "3/7", "3/8", "3/9", "3/10", "3/11", "3/12", "3/13", "3/14", "3/15", "3/16", "3/17", "3/18", "3/19", "3/20", "3/21", "3/22"];
+var _DT=[643819936, 493733855, 386472937, 380099163, 348955399, 410182300, 688683344, 275589837, 203081200, 188893244, 185804908, 183565792, 183114398, 200708854, 175351109, 143053564, 129908417, 122920390, 139474508, 156795328, 184224110, 181563135];
+(function(){
+  var tip=document.createElement('div');
+  tip.id='dTip';
+  tip.style.cssText='position:fixed;display:none;background:rgba(5,12,26,.97);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:12px 16px;font-size:12px;pointer-events:none;z-index:9999;min-width:200px;box-shadow:0 8px 32px rgba(0,0,0,.7)';
+  document.body.appendChild(tip);
+  function fv(v){return v>=1e8?(v/1e8).toFixed(2)+'억':v>=1e4?(v/1e4).toFixed(1)+'만':v.toLocaleString()+'원';}
+  function build(i){
+    var tot=_DT[i];
+    var h='<div style="font-weight:700;color:#fff;font-size:13px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.12)">'+_DL[i]+' 합계: <span style=\"color:#22d3a5\">'+fv(tot)+'</span></div>';
+    h+='<table style="border-collapse:collapse;width:100%">';
+    for(var ci=0;ci<5;ci++){
+      var v=_DD[ci][i],pct=(v/tot*100).toFixed(1);
+      h+='<tr style="line-height:2">'
+        +'<td style="padding-right:10px;white-space:nowrap"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+_DC[ci]+';margin-right:6px;vertical-align:middle"></span>'
+        +'<span style="color:#c0cfe0">'+_DN[ci]+'</span></td>'
+        +'<td style="text-align:right;font-weight:600;padding-right:8px;white-space:nowrap;font-family:Inter,sans-serif">'+fv(v)+'</td>'
+        +'<td style="text-align:right;color:#7a90aa;font-size:11px;white-space:nowrap;font-family:Inter,sans-serif">'+pct+'%</td></tr>';
+    }
+    h+='</table>';
+    return h;
+  }
+  // Attach directly to each dbar rect after DOM ready
+  document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll('rect.dbar').forEach(function(r){
+      r.addEventListener('mouseenter',function(e){
+        tip.innerHTML=build(+r.getAttribute('data-i'));
+        tip.style.display='block';
+      });
+      r.addEventListener('mousemove',function(e){
+        var x=e.clientX+16,y=e.clientY-20;
+        if(x+230>window.innerWidth)x=e.clientX-240;
+        if(y<10)y=10;
+        tip.style.left=x+'px';tip.style.top=y+'px';
+      });
+      r.addEventListener('mouseleave',function(){tip.style.display='none';});
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
